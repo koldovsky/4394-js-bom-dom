@@ -20,6 +20,11 @@
     .products__item {
       border: 1px solid var(--border-color);
       padding: 5px;
+
+      .products__price {
+        font-weight: 600;
+        margin: 4px 0;
+      }
     }
   }
 }
