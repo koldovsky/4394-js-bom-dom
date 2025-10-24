@@ -1,21 +1,22 @@
-const slides = [
-    '<div><img class="product-carousel__image" src="img/baby-yoda.svg" alt="Baby Yoda"></div>',
-    '<div><img class="product-carousel__image" src="img/banana.svg" alt="Banana"></div>',
-    '<div><img class="product-carousel__image" src="img/girl.svg" alt="Girl"></div>',
-    '<div><img class="product-carousel__image" src="img/viking.svg" alt="Viking"></div>'
-];
+import { slides } from './slides.js';
+
+const slideTemplates = slides.map(
+  ({ src, alt }) => `<div><img class="product-carousel__image" src="${src}" alt="${alt}"></div>`,
+);
 
 let currentSlide = 0;
 
 function renderCarousel() {
     const carouselItemsContainer = document.querySelector('.product-carousel__items');
-    carouselItemsContainer.innerHTML = slides[currentSlide];
+    if (!carouselItemsContainer) return;
+
+    carouselItemsContainer.innerHTML = slideTemplates[currentSlide];
     if (window.matchMedia("(min-width: 640px)").matches) {
         const secondSlideIndex = (currentSlide + 1) % slides.length;
-        carouselItemsContainer.innerHTML += slides[secondSlideIndex];
+        carouselItemsContainer.innerHTML += slideTemplates[secondSlideIndex];
         if (window.matchMedia("(min-width: 1024px)").matches) {
             const thirdSlideIndex = (currentSlide + 2) % slides.length;
-            carouselItemsContainer.innerHTML += slides[thirdSlideIndex];
+            carouselItemsContainer.innerHTML += slideTemplates[thirdSlideIndex];
         }
     }
 }
